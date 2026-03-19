@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Eid Wish</title>
+
+<style>
+body {
+    margin: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Mobile Box */
+.container {
+    width: 320px;
+    height: 550px;
+    background: linear-gradient(145deg, #1a1a2e, #16213e);
+    border: 3px solid #00ffcc;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #00ffcc;
+    text-align: center;
+    padding: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Text */
+.text {
+    font-size: 22px;
+    letter-spacing: 2px;
+    word-spacing: 6px;
+    margin-top: 80px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 18px;
+    font-size: 15px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.yes { background: #00c853; color: white; }
+.no { background: #d50000; color: white; }
+
+/* Moon */
+.moon {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    margin: 120px auto;
+    box-shadow: 0 0 20px white;
+    display: none;
+}
+
+/* Blast particles */
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    animation: blast 1s linear infinite;
+}
+
+@keyframes blast {
+    from { transform: translate(0,0); opacity: 1; }
+    to { transform: translate(100px,-100px); opacity: 0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="text" id="text"></div>
+
+<div id="buttons">
+<button class="yes" onclick="next()">YES 💚</button>
+<button class="no" onclick="no()">NO 💔</button>
+</div>
+
+<div class="moon" id="moon"></div>
+
+<div id="finalText" style="display:none; margin-top:20px;"></div>
+
+</div>
+
+<script>
+
+let page = 0;
+
+let texts = [
+
+`একটু সময় দিবে আমার জন্য 💖  
+কিছু কথা ছিল, বলা হয়নি এখনো 🥺  
+হয়তো খুব simple, তবুও important 😌  
+তাই ভাবলাম তোমাকেই বলি 💕`,
+
+`জানো, তুমি একটু অন্যরকম লাগে 🥰  
+কেন লাগে সেটা ঠিক বুঝি না 😅  
+তোমার সাথে কথা বললে ভালো লাগে 😌  
+এইটাই হয়তো আসল কথা 💖`,
+
+`মাঝে মাঝে তোমার কথা মনে পড়ে 💭  
+কোনো reason ছাড়াই হঠাৎ 😔  
+এটা normal নাকি একটু বেশি হয়ে যাচ্ছে 😅  
+জানি না, কিন্তু feel টা ভালো 💕`,
+
+`একটা কথা জিজ্ঞেস করবো 😶  
+সত্যি করে বললে ভালো লাগবে 💞  
+এভাবেই মাঝে মাঝে পাশে থাকবে তো 🥺  
+না হলে আমি একটু miss করবো 😅`
+];
+
+function typeText(text) {
+    let i = 0;
+    document.getElementById("text").innerHTML = "";
+
+    function typing() {
+        if (i < text.length) {
+            document.getElementById("text").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, 40);
+        }
+    }
+    typing();
+}
+
+function next() {
+    page++;
+
+    if (page < texts.length) {
+        typeText(texts[page]);
+    } else {
+        showFinal();
+    }
+}
+
+function no() {
+    alert("আরে না বলো না… 😜");
+}
+
+function showFinal() {
+    document.getElementById("text").style.display = "none";
+    document.getElementById("buttons").style.display = "none";
+
+    let moon = document.getElementById("moon");
+    moon.style.display = "block";
+    moon.style.animation = "grow 3s forwards";
+
+    for (let i = 0; i < 20; i++) {
+        let p = document.createElement("div");
+        p.className = "particle";
+        p.style.top = "50%";
+        p.style.left = "50%";
+        document.querySelector(".container").appendChild(p);
+    }
+
+    setTimeout(() => {
+        let finalText = document.getElementById("finalText");
+        finalText.style.display = "block";
+        finalText.innerHTML = `
+🌙 Advance Eid Mubarak 💖 <br><br>
+সবার আগে আমার কলিজার "pakhi" কে জানাই 💕 <br><br>
+তুমি থাকলে সবকিছুই একটু বেশি সুন্দর লাগে 🥰 <br><br>
+এভাবেই পাশে থেকো সবসময় 💞
+        `;
+    }, 3000);
+}
+
+/* Moon grow animation */
+let style = document.createElement('style');
+style.innerHTML = `
+@keyframes grow {
+    from { transform: scale(0.3); }
+    to { transform: scale(2); }
+}`;
+document.head.appendChild(style);
+
+/* Start first page */
+typeText(texts[0]);
+
+</script>
+
+</body>
+</html>
